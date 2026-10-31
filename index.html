@@ -126,6 +126,10 @@
   .gnc strong{display:block;color:var(--blue-dark);font-size:1rem;margin-bottom:4px}
   .gnc p{font-size:.85rem;color:var(--muted);line-height:1.45;margin:0}
   .code-link{margin:0 0 14px}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:14px 0 8px}
+  .skills-grid .card li{margin-bottom:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;font-weight:600;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);padding:2px 8px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -166,6 +170,71 @@
       <strong>Hardware-in-the-loop motor control rig</strong>
       <p>Watchdog-protected closed-loop RPM acceptance tests with automated Hall-angle calibration.</p>
     </a>
+  </div>
+
+  <h2 class="section-title" id="skills">Skills by discipline</h2>
+  <div class="skills-grid">
+    <div class="card">
+      <h3>Guidance, Navigation &amp; Control</h3>
+      <ul>
+        <li><strong>State estimation:</strong> Bayesian / HMM belief tracking, multi-sensor likelihood fusion, noise and fault handling</li>
+        <li><strong>Guidance &amp; planning:</strong> POMDP belief-space planning, iterative-deepening alpha-beta search, real-time compute budgeting</li>
+        <li><strong>Feedback control:</strong> PID tuning (P/I/D sweeps) from Blackbox logs, closed-loop RPM control, watchdog and cutoff design</li>
+        <li><strong>Flight dynamics:</strong> ISA atmosphere, drag polar, specific excess power, climb, ceiling and sustained-turn performance; 6-DOF and quaternion kinematics</li>
+      </ul>
+      <div class="chips"><span class="chip">POMDP</span><span class="chip">Bayes filter</span><span class="chip">PID</span><span class="chip">Betaflight</span><span class="chip">Blackbox</span><span class="chip">JAX</span></div>
+    </div>
+    <div class="card">
+      <h3>Test &amp; Validation</h3>
+      <ul>
+        <li><strong>Hardware-in-the-loop rigs:</strong> gated test sequences, interlocks, sensor commissioning (Hall, encoder, thermistor)</li>
+        <li><strong>Telemetry validation:</strong> ROS1 bag / MCAP processing, state-machine and anomaly detection, pass/fail verdicts</li>
+        <li><strong>Destructive and durability DVT:</strong> hydraulic press load testing, battery cycling, delamination thresholds</li>
+        <li><strong>Data acquisition:</strong> LabJack DAQ, load cells, RS-485 and serial protocols, linear load-scaling fits</li>
+        <li><strong>Test software:</strong> async orchestration, protocol-based hardware abstraction so tests run without hardware</li>
+      </ul>
+      <div class="chips"><span class="chip">DVT</span><span class="chip">HIL</span><span class="chip">ROS1</span><span class="chip">MCAP</span><span class="chip">LabJack</span><span class="chip">RS-485</span><span class="chip">FastAPI</span></div>
+    </div>
+    <div class="card">
+      <h3>Aerodynamics &amp; Performance Analysis</h3>
+      <ul>
+        <li><strong>CFD:</strong> 2D steady RANS, k-ω SST, structured C-mesh generation, multi-element high-lift trade study</li>
+        <li><strong>Post-processing:</strong> Cp distributions, suction peaks, boundary-layer separation, velocity-field interpretation</li>
+        <li><strong>Performance modeling:</strong> propulsion models (propeller, turbojet, turbofan), V<sub>climb</sub> optimization, service ceiling, time-to-climb</li>
+        <li><strong>Numerical methods:</strong> golden-section search, bisection, composite Simpson integration</li>
+      </ul>
+      <div class="chips"><span class="chip">ANSYS Fluent</span><span class="chip">RANS</span><span class="chip">k-ω SST</span><span class="chip">C++</span><span class="chip">CMake</span></div>
+    </div>
+    <div class="card">
+      <h3>Hardware, Systems &amp; Design</h3>
+      <ul>
+        <li><strong>Build and integration:</strong> airframe and avionics selection, soldering, flight-controller / ESC / motor stack assembly</li>
+        <li><strong>Trade studies:</strong> cost-performance selection, thrust-to-power efficiency testing (+15%)</li>
+        <li><strong>Sensor system design:</strong> multi-modality sensor fusion architecture, power and data budgeting (1st place, GT AIAA Hackathon)</li>
+        <li><strong>Experiment design:</strong> single-variable test sweeps, repeatability checks, decoupled propulsion vs. control testing</li>
+      </ul>
+      <div class="chips"><span class="chip">STM32F405</span><span class="chip">BMI270</span><span class="chip">UWB GPR</span><span class="chip">FT-NIR</span><span class="chip">Power budgeting</span></div>
+    </div>
+    <div class="card">
+      <h3>Software, Data &amp; Autonomy</h3>
+      <ul>
+        <li><strong>Languages:</strong> Python, C++, TypeScript</li>
+        <li><strong>Scientific computing:</strong> NumPy, pandas, JAX (<code>@jax.jit</code>), SQLite</li>
+        <li><strong>Backend and UI:</strong> FastAPI, asyncio, WebSockets, React, Streamlit</li>
+        <li><strong>Infrastructure:</strong> Docker, WSL2 with GPU passthrough, Gazebo simulation, SSH and ROS tooling, Linux</li>
+        <li><strong>Evaluation tooling:</strong> sandboxed multiprocessing runners, automated benchmark and regression harnesses</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">TypeScript</span><span class="chip">Docker</span><span class="chip">Gazebo</span></div>
+    </div>
+    <div class="card">
+      <h3>Prognostics &amp; Analytics</h3>
+      <ul>
+        <li><strong>Remaining useful life:</strong> worst-case degradation metrics, threshold-crossing detection, rate-of-change risk scaling</li>
+        <li><strong>Maintenance scheduling:</strong> priority tiers and conflict-free scheduling across route maps</li>
+        <li><strong>Dashboards:</strong> interactive Streamlit visualization of gas-path health across 5 turbofan subsystems</li>
+      </ul>
+      <div class="chips"><span class="chip">RUL</span><span class="chip">Streamlit</span><span class="chip">Turbofan health</span></div>
+    </div>
   </div>
 
   <h2 class="section-title">All projects by area</h2>
