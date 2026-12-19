@@ -1,252 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="icon" type="image/png" sizes="180x180" href="favicon.png" />
-<link rel="apple-touch-icon" href="favicon.png" />
-<title>Aerospace Analysis – Nicholas Guido</title>
-<meta name="description" content="Flight dynamics simulation and computational fluid dynamics for aircraft performance." />
-<meta property="og:title" content="Aerospace Analysis – Nicholas Guido" />
-<meta property="og:description" content="Flight dynamics simulation and computational fluid dynamics for aircraft performance." />
-<meta property="og:type" content="website" />
-<style>
-  :root {
-    --ink:#111827; --muted:#4b5563; --line:#d1d5db; --bg:#f6f8fb; --card:#ffffff;
-    --blue:#1e40af; --blue-dark:#1e3a8a; --blue-soft:#eff6ff; --blue-line:#93c5fd;
-    --green:#15803d; --green-soft:#f0fdf4; --orange:#c2410c; --orange-soft:#fff7ed; --gray-soft:#f8fafc;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:64px}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
-  a{color:var(--blue)}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;background:#f3f4f6;border:1px solid #e5e7eb;padding:0 4px;border-radius:3px}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-
-  /* Nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;white-space:nowrap}
-  nav a{text-decoration:none;font-size:.85rem;font-weight:600;color:var(--blue-dark);padding:5px 11px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line)}
-  nav a:hover{background:#dbeafe}
-
-  /* Hero */
-  header.hero{background:#fff;border-bottom:3px solid var(--ink);padding:44px 0 32px}
-  .hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.5px}
-  .hero .subtitle{color:#1d4ed8;font-weight:600;font-size:1.1rem;margin:6px 0 14px}
-  .hero .meta{color:var(--muted);font-size:.95rem}
-  .hero .links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 16px;border-radius:6px;border:1.5px solid var(--blue);color:var(--blue)}
-  .btn.primary{background:var(--blue);color:#fff}
-
-  /* Sections */
-  section{padding:36px 0 8px}
-  .banner{background:var(--blue-soft);border:1.5px solid var(--blue);border-left:6px solid var(--blue);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
-  .banner h2{font-size:1.2rem;color:var(--blue-dark);font-weight:800}
-  .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;font-weight:600;color:var(--blue);background:#dbeafe;padding:3px 8px;border-radius:4px;border:1px solid var(--blue-line)}
-
-  /* KPIs */
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
-  .kpi{background:var(--gray-soft);border:1px solid #94a3b8;border-radius:6px;padding:10px 6px;text-align:center}
-  .kpi .val{font-family:ui-monospace,Menlo,monospace;font-size:1.15rem;font-weight:800;color:var(--blue-dark)}
-  .kpi .lbl{font-size:.7rem;font-weight:600;color:#374151;text-transform:uppercase;letter-spacing:.03em}
-
-  /* Flow diagrams */
-  .flow{display:flex;align-items:stretch;gap:0;margin-bottom:16px}
-  .node{flex:1;border:1.5px solid #374151;border-radius:6px;padding:10px 12px;background:var(--gray-soft);font-size:.82rem;min-width:0}
-  .node h4{font-size:.88rem;margin-bottom:6px;text-align:center}
-  .node ul{padding-left:16px}
-  .node li{margin-bottom:2px}
-  .node.blue{background:var(--blue-soft);border-color:#1d4ed8}.node.blue h4{color:var(--blue-dark)}
-  .node.green{background:var(--green-soft);border-color:var(--green)}.node.green h4{color:#14532d}
-  .node.orange{background:var(--orange-soft);border-color:var(--orange)}.node.orange h4{color:#7c2d12}
-  .arrow{align-self:center;flex:0 0 26px;text-align:center;font-weight:800;color:var(--ink)}
-  .arrow::before{content:"\2192"}
-  .flow.wide .node:nth-child(7){flex:1.4}
-  @media (max-width:860px){
-    .flow{flex-direction:column}
-    .arrow{flex:0 0 auto;padding:4px 0}
-    .arrow::before{content:"\2193"}
-  }
-
-  /* Cards */
-  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-  @media (max-width:860px){.grid-2{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid #9ca3af;border-radius:8px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-  .card h3{font-size:1rem;color:var(--blue-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .card ul{padding-left:18px}
-  .card li{margin-bottom:9px;font-size:.93rem}
-  .card li ul{margin-top:6px}
-  .card p{font-size:.93rem;margin-bottom:10px}
-  .math{display:block;margin-top:6px;overflow-x:auto}
-
-  /* Tables */
-  .table-scroll{overflow-x:auto;margin:8px 0 4px}
-  table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:640px}
-  th,td{border:1px solid #9ca3af;padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#e5e7eb}
-
-  /* Images */
-  .img-grid{display:grid;gap:14px;margin:8px 0 16px}
-  .img-grid.four{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-  .img-grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  figure{background:#fff;border:1px solid #9ca3af;border-radius:8px;padding:8px;text-align:center}
-  figure img{width:100%;height:auto;max-height:340px;object-fit:contain;background:#f3f4f6;border-radius:4px;display:block}
-  figure.dark img{background:#0f172a}
-  figcaption{font-size:.8rem;color:var(--ink);margin-top:6px;line-height:1.35}
-  .project-row{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start;margin-bottom:16px}
-  @media (max-width:860px){.project-row{grid-template-columns:1fr}}
-  .project-row figure img{max-height:520px;object-fit:cover}
-
-  footer{margin-top:40px;border-top:2px solid var(--ink);background:#fff;padding:20px 0;color:var(--muted);font-size:.9rem}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-
-  nav a.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-  header.hero.small{padding:26px 0 20px}
-  header.hero.small h1{font-size:clamp(1.5rem,4vw,2rem)}
-  header.hero.small .subtitle{margin:2px 0 0;font-size:1rem}
-  .page-intro{color:var(--muted);margin:28px 0 0;font-size:1rem}
-  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:28px 0 8px}
-  .cat{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #9ca3af;border-left:6px solid var(--blue);border-radius:8px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .12s, box-shadow .12s}
-  .cat:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,64,175,.15)}
-  .cat h3{font-size:1.2rem;color:var(--blue-dark);margin-bottom:4px}
-  .cat .kicker{font-size:.8rem;font-weight:600;color:#1d4ed8;margin-bottom:10px}
-  .cat ul{padding-left:18px;margin-bottom:12px;font-size:.93rem}
-  .cat li{margin-bottom:4px}
-  .cat .go{font-weight:700;color:var(--blue)}
-  .page-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0}
-  figure.wide img{max-height:none}
-  .project-row figure .crop{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:4px;background:#f3f4f6}
-  .project-row figure .crop img{position:absolute;width:136.5%;max-width:none;height:auto;max-height:none;left:-7.4%;top:-31.5%;object-fit:fill}
-  .section-title{font-size:1.15rem;color:var(--blue-dark);margin:30px 0 0;font-weight:800}
-  .gnc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0 8px}
-  .gnc{display:block;text-decoration:none;color:var(--ink);background:var(--blue-soft);border:1.5px solid var(--blue);border-radius:8px;padding:14px 16px;transition:transform .12s, box-shadow .12s}
-  .gnc:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,64,175,.15)}
-  .gnc .k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1d4ed8;margin-bottom:4px}
-  .gnc strong{display:block;color:var(--blue-dark);font-size:1rem;margin-bottom:4px}
-  .gnc p{font-size:.85rem;color:var(--muted);line-height:1.45;margin:0}
-  .code-link{margin:0 0 14px}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aerospace — Nicholas Guido</title>
+<meta name="description" content="Aircraft Design I, CFD and undergraduate research in aircraft performance at Georgia Tech.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
 </head>
-<body>
-
-<header class="hero small">
-  <div class="wrap">
-    <h1>Aerospace Analysis</h1>
-    <div class="subtitle">Flight dynamics simulation and computational fluid dynamics for aircraft performance.</div>
-  </div>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><img src="favicon.svg" width="40" height="34" alt="">Nicholas Guido</a>
+  <nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#about">About</a></nav>
+  <a class="contact" href="mailto:nicholasguido16@gmail.com">Get in touch <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
 </header>
-<nav><div class="wrap"><a href="index.html">Home</a><a href="software.html">Software &amp; Autonomy</a><a href="aerospace.html" class="active">Aerospace Analysis</a><a href="hardware.html">Hardware &amp; Design</a><a href="validation.html">Test &amp; Validation</a></div></nav>
-<main class="wrap">
-<section id="flightsim">
-  <div class="banner">
-    <h2>C++ Aircraft Flight Dynamics &amp; Performance Simulator (Dr. John Dec Research)</h2>
-    <span class="tag">C++ • CMake • Polymorphic OOP • Golden-Section Search • Bisection • Simpson's Rule</span>
-  </div>
-
-  <div class="flow">
-    <div class="node">
-      <h4>AIRCRAFT MODEL (Active C++ &amp; Planned Refactor)</h4>
-      <ul>
-        <li><strong>Geometry:</strong> area S, span, AR</li>
-        <li><strong>Aerodynamics:</strong> C<sub>D0</sub>, k, C<sub>Lmax</sub>, wave drag (planned)</li>
-        <li><strong>Propulsion:</strong> virtual T<sub>A</sub>/P<sub>A</sub>, TSFC/BSFC (planned)</li>
-        <li><strong>Mass/Inertia:</strong> weight W, inertia I<sub>ij</sub> (planned)</li>
-        <li><strong>Subclasses:</strong> Turbofan σ<sup>m</sup>(1−cM) · Turbojet T<sub>SL</sub>·σ<sup>m</sup> · Propeller η<sub>p</sub>·P<sub>shaft</sub>/V</li>
-      </ul>
-    </div>
-    <div class="arrow"></div>
-    <div class="node green">
-      <h4>ENVIRONMENT</h4>
-      <ul>
-        <li><strong>Active:</strong> 0–20 km ISA → <code>AtmosphereState</code></li>
-        <li>T, P, ρ, a = √(γRT); tropopause 11,000 m</li>
-        <li><strong>Next-gen (dashed in plan):</strong> TrajSim, EquilFlow &amp; Wind API, Matrix/Vector_JD</li>
-      </ul>
-    </div>
-    <div class="arrow"></div>
-    <div class="node blue">
-      <h4>MANEUVER &amp; PERFORMANCE SOLVERS</h4>
-      <ul>
-        <li>Golden-section V<sub>climb</sub></li>
-        <li>70-iter ceiling bisection</li>
-        <li>1000-step Simpson time-to-climb</li>
-        <li>Sustained turn (stall vs P<sub>s</sub>=0 thrust limit) · instantaneous pull-up</li>
-        <li>Next: 6-DOF ODE</li>
-      </ul>
-    </div>
-    <div class="arrow"></div>
-    <div class="node orange">
-      <h4>MISSION PLANNER + INTERACTIVE GUI</h4>
-      <ul><li>In progress</li></ul>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:16px">
-    <h3>Implemented Physics Engine &amp; Numerical Solvers (<code>Airplane.cpp</code>)</h3>
-    <ul>
-      <li><strong>Polymorphic Architecture:</strong> Abstract <code>Airplane</code> base class encapsulates geometry (S, AR, W), parabolic drag polar (C<sub>D</sub> = C<sub>D0</sub> + k·C<sub>L</sub>²), two-layer ISA atmosphere, and maneuver solvers, while concrete subclasses override pure virtual <code>thrustAvailable(V, h)</code> and <code>powerAvailable(V, h)</code>:
-        <ul>
-          <li><code>Propeller</code>: P<sub>shaft</sub> = max(0, P<sub>SL</sub>·(1.132&sigma; − 0.132)), T<sub>A</sub> = &eta;<sub>p</sub>·P<sub>shaft</sub> / V.</li>
-          <li><code>Turbojet</code>: T<sub>A</sub> = max(0, T<sub>SL</sub>·&sigma;^m), P<sub>A</sub> = T<sub>A</sub>·V.</li>
-          <li><code>Turbofan</code>: First-order Mach lapse T<sub>A</sub> = max(0, T<sub>SL</sub>·&sigma;^m·(1 − c·M)).</li>
-        </ul>
-      </li>
-      <li><strong>Two-Region ISA Atmosphere (<code>Airplane::isa</code>):</strong> Models tropospheric lapse (h &le; 11 km, T = T<sub>0</sub> − L·h, P = P<sub>0</sub>·(T/T<sub>0</sub>)^(g/RL)) and isothermal stratosphere (h &gt; 11 km, exponential pressure decay) to return <code>AtmosphereState {T, P, rho, a}</code>.</li>
-      <li><strong>Numerical Optimization &amp; Integration Methods:</strong>
-        <ul>
-          <li><code>bestClimbSpeed(h)</code>: 100-iteration <strong>Golden-Section Search</strong> (&epsilon; = 10⁻³ m/s) over [max(1.0, 1.001·V<sub>stall</sub>), 300 m/s] maximizing specific excess power P<sub>s</sub> = (P<sub>A</sub> − P<sub>R</sub>)/W.</li>
-          <li><code>serviceCeiling()</code>: Dynamic bracket expansion (20 km &rarr; 50 km cap) followed by 70-iteration <strong>Bisection root-finder</strong> for ROC<sub>max</sub>(h) = 0.508 m/s (100 ft/min).</li>
-          <li><code>timeToClimb(h1, h2)</code>: 1,000-interval <strong>Composite Simpson’s Rule</strong> (1, 4, 2, ..., 4, 1) integrating &int; dh / ROC(h) with singularity guards (ROC &lt; 10⁻⁹ m/s &rarr; &infin;).</li>
-        </ul>
-      </li>
-      <li><strong>Sustained Turn &amp; Pull-Up Envelope:</strong> Computes stall limit n<sub>stall</sub> = q·S·C<sub>Lmax</sub> / W and P<sub>s</sub> = 0 thrust limit n<sub>thrust</sub> = &radic;((T<sub>A</sub> − q·S·C<sub>D0</sub>)·q·S / (k·W²)) to evaluate turn rate &psi;&#775; = g&radic;(n² − 1)/V, turn radius R = V²/(g&radic;(n² − 1)), and pull-up radius R = V²/(g(n − 1)).</li>
-    </ul>
-    <p style="margin-top:10px"><strong>Next-Phase Architecture Expansion:</strong> Wiring in dormant <code>TrajSim</code> dependencies (<code>Matrix.h</code>, <code>Vector_JD.h</code>, <code>EquilFlow.h</code>) and refactoring from inheritance to decoupled subsystem composition with numerical ODE trajectory integration and Euler/quaternion attitude kinematics.</p>
-  </div>
-
-  <figure class="wide" style="margin-bottom:16px">
-    <a href="images/aircraft_performance_architecture.svg" target="_blank" rel="noopener"><img loading="lazy" src="images/aircraft_performance_architecture.svg" alt="Aircraft performance simulator architecture diagram" /></a>
-    <figcaption>Fig 1: Aircraft Performance Simulator Architecture (Active C++ &amp; Planned Refactor)</figcaption>
-  </figure>
-</section>
-
-<section id="cfd">
-  <div class="banner">
-    <h2>Multi-Element NACA 4412 Airfoil RANS CFD Analysis (ANSYS Fluent, Re ≈ 200,000, V<sub>&infin;</sub> = 30 m/s)</h2>
-    <span class="tag">ANSYS Fluent 2026 R1 • k-ω SST Turbulence • Structured C-Mesh • Slat/Flap Trade Study</span>
-  </div>
-
-  <div class="card" style="margin-bottom:16px">
-    <p>Conducted 2D planar steady-state pressure-based RANS simulations using a <strong>structured C-mesh</strong> and <strong>k-&omega; SST turbulence model</strong> to resolve adverse pressure gradients and boundary-layer separation across a clean NACA 4412 baseline and three high-lift configurations (&alpha; = 0&deg;). Personally executed the ANSYS Fluent simulations for <strong>Configuration A (5&deg; Slat / 13&deg; Flap)</strong> and <strong>Configuration B (20&deg; Slat / 13&deg; Flap)</strong>:</p>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>Configuration</th><th>Slat / Flap Angle</th><th>Suction Peak &amp; Boundary-Layer Physics</th><th>Flight Regime &amp; Design Tradeoff</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Clean Baseline</strong></td><td>0&deg; / 0&deg;</td><td>Single leading-edge suction peak (C<sub>p</sub> &approx; −0.85); 1 stagnation point; single boundary layer stalls earliest.</td><td><strong>Cruise:</strong> Lowest drag, highest cruise efficiency, lowest C<sub>Lmax</sub>.</td></tr>
-          <tr><td><strong>Config A (My Sim)</strong></td><td><strong>5&deg; Slat / 13&deg; Flap</strong></td><td>Triple-peak load sharing (slat, main, flap); thin wake; attached flow with minimal trailing-edge separation.</td><td><strong>High L/D Efficiency:</strong> Highest lift-to-drag ratio among high-lift cases.</td></tr>
-          <tr><td><strong>Config B (My Sim)</strong></td><td><strong>20&deg; Slat / 13&deg; Flap</strong></td><td>High-momentum slat gap jet re-energizes main boundary layer, offloading main suction peak to C<sub>p</sub> &approx; −0.45 to −0.50.</td><td><strong>Takeoff Balanced:</strong> High C<sub>L</sub> and delayed stall with moderate drag penalty.</td></tr>
-          <tr><td><strong>Config C</strong></td><td>15&deg; Slat / 30&deg; Flap</td><td>Maximum camber &amp; stacked circulation across 3 elements; strong adverse pressure gradient induces flap recirculation wake.</td><td><strong>Landing Max-Lift:</strong> Highest C<sub>Lmax</sub> and steep-approach drag.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="img-grid four">
-    <figure><a href="images/5_13_Mesh.png" target="_blank" rel="noopener"><img loading="lazy" src="images/5_13_Mesh.png" alt="C-Mesh Domain" /></a><figcaption>Fig 2: Structured C-Mesh Refinement Around 5°/13° Slat, Main Airfoil &amp; Flap</figcaption></figure>
-    <figure><a href="images/PressureCoeffGraph.png" target="_blank" rel="noopener"><img loading="lazy" src="images/PressureCoeffGraph.png" alt="Triple Peak Cp Plot" /></a><figcaption>Fig 3: Triple-Peak Cp Distribution (Slat, Main Element, Flap Load Sharing)</figcaption></figure>
-    <figure><a href="images/PressureCoeffContour.png" target="_blank" rel="noopener"><img loading="lazy" src="images/PressureCoeffContour.png" alt="Cp Contours" /></a><figcaption>Fig 4: Static Pressure / Cp Contours Showing 3 Stagnation Regions</figcaption></figure>
-    <figure><a href="images/VelocityField.png" target="_blank" rel="noopener"><img loading="lazy" src="images/VelocityField.png" alt="Velocity Vectors" /></a><figcaption>Fig 5: Velocity Vector Field Highlighting Slat-Gap Flow Energization</figcaption></figure>
-  </div>
-</section>
-
-<div class="page-links"><a class="btn" href="index.html">← All projects</a><a class="btn primary" href="hardware.html">Next: Hardware &amp; Design →</a></div>
+<main id="main">
+<div class="wrap detail">
+ <aside>
+  <a class="back" href="index.html#projects">← All projects</a>
+  <h1>Aerospace</h1>
+  <nav aria-label="On this page"><a href="#aircraft">Cargo aircraft</a><a href="#jets">Supersonic jets</a><a href="#flightsim">Aircraft simulation</a><a href="#vortex">Vortex merger</a><a href="#cfd">NACA 4412 airfoil</a></nav>
+ </aside>
+ <div class="stories">
+  <article id="aircraft">
+ <div class="meta">AE 4311 · Aircraft Design I · Fall 2026</div>
+ <h2>Strategic cargo aircraft</h2>
+ <p>My assignment was to design an aircraft to carry 200,000 lb of cargo over 4,800 nautical miles at Mach 0.78. I compared four layouts in OpenVSP and chose a high wing and a T-tail to keep the cargo floor and rear ramp clear.</p>
+ <figure>
+ <a href="images/views.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Four views of the proposed four-engine cargo aircraft"><img loading="lazy" width="1980" height="1268" src="images/views.png" alt="Four views of the proposed four-engine cargo aircraft"></a>
+ <figcaption>The final concept had a 238 ft wingspan and a cargo hold 18 ft wide.</figcaption>
+</figure>
+ <h3>Why did it weigh over a million pounds?</h3>
+ <p>My initial sizing model put the aircraft at 1,068,372 lb at takeoff. I had overestimated the surface area exposed to the airflow. That raised the drag estimate, so the aircraft needed more fuel. The added weight then increased the empty weight estimate in the next sizing calculation.</p>
+ <p>Correcting the climb fuel fraction brought the estimate down to 1,053,194 lb. Revising the wetted area brought it down to <strong>900,773 lb</strong>. The revised area estimate was within 1.7% of what I measured in OpenVSP.</p>
+ <figure>
+ <a href="images/polar.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Drag polars for the original sizing model, revised estimate and OpenVSP area check"><img loading="lazy" width="1677" height="629" src="images/polar.png" alt="Drag polars for the original sizing model, revised estimate and OpenVSP area check"></a>
+ <figcaption>At the same lift coefficient, the earlier estimate predicted more drag.</figcaption>
+</figure>
+ <h3>What still needed work</h3>
+ <p>I used a wing loading of 128 lb/ft² and a thrust-to-weight ratio of 0.28. The estimated takeoff distance was 7,792 ft on an 8,000 ft runway. That leaves just 208 ft of margin and assumes a maximum takeoff lift coefficient of 2.2. I’d want to verify that assumption before relying on the runway estimate.</p>
+ <p class="links"><a href="images/constraints.png">Sizing constraints</a> <a href="images/balance.png">Weight and balance</a></p>
+</article>
+<article id="jets">
+ <div class="meta">AE 4040 · Computational Fluid Dynamics · Fall 2026</div>
+ <h2>How nozzle shape affects a supersonic jet</h2>
+ <p>Our team compared a round nozzle, a 4:1 rectangular nozzle and an annular aerospike. We chose the same nominal exit Mach number of 2 so we could compare the shapes at four nozzle pressure ratios.</p>
+ <figure>
+ <a href="images/fig_geometry.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Profiles of the round, rectangular and aerospike nozzles"><img loading="lazy" width="1217" height="336" src="images/fig_geometry.png" alt="Profiles of the round, rectangular and aerospike nozzles"></a>
+ <figcaption>The aerospike on the right uses a center plug to guide the expanding gas.</figcaption>
+</figure>
+ <h3>My part of the project</h3>
+ <p>I imported contour coordinates generated in Python into SolidWorks to model the aerospike. I also helped plan the study, analyze the results and write the report. Jonathan Varghese generated the grids and ran the Fluent cases. Prakhar Srivastava worked on the initial nozzle CAD, post-processing and report.</p>
+ <figure>
+ <a href="images/fig_mach_centreplanes.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Mach contours for each geometry at pressure ratios of 4, 7.824 and 15"><img loading="lazy" width="1120" height="614" src="images/fig_mach_centreplanes.png" alt="Mach contours for each geometry at pressure ratios of 4, 7.824 and 15"></a>
+ <figcaption>Our team’s steady RANS results. The two middle rows show perpendicular cuts through the rectangular jet.</figcaption>
+</figure>
+ <h3>Where the shapes made a difference</h3>
+ <p>At a nozzle pressure ratio of 4, the aerospike’s thrust coefficient was <strong>4.4% higher</strong> than the round nozzle’s. At the design point, all three were within about half a percent of each other.</p>
+ <p>At a pressure ratio of 15, the rectangular jet spread faster along its narrow axis. About 4.8 equivalent exit diameters downstream, that side became the wider one. We didn’t see the same crossover within the nine diameters we studied at the design point.</p>
+ <figure>
+ <a href="images/fig_halfwidth.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Half-widths in the two rectangular jet planes at design and underexpanded conditions"><img loading="lazy" width="1286" height="466" src="images/fig_halfwidth.png" alt="Half-widths in the two rectangular jet planes at design and underexpanded conditions"></a>
+ <figcaption>The red and blue curves cross in the underexpanded case on the right.</figcaption>
+</figure>
+ <p>We used steady flow and symmetry assumptions, so the results describe the mean flow. We didn’t complete a grid convergence study for the final project.</p>
+ <p class="links"><a href="images/fig_cf_npr.png">Thrust comparison</a> <a href="images/jet.png">Full Mach contour</a></p>
+</article>
+<article id="flightsim">
+ <div class="meta">Undergraduate research · Dr. John Dec · Georgia Tech</div>
+ <h2>Aircraft performance simulator</h2>
+ <p>I’m developing a C++ aircraft performance simulator for the Aircraft Interactive Modeling (AIM) project. One question I’ve been working on is how fast an aircraft should fly to gain altitude in the least time.</p>
+ <h3>Finding the best climb speed</h3>
+ <p>A faster aircraft can have more power available, but it also needs more power to overcome drag. As the air gets thinner, both change. The simulator recomputes the best climb speed at each altitude for a given engine, wing and aircraft weight.</p>
+ <p>I use a numerical search for the speed that gives the highest climb rate. The solver accounts for the climb angle in the lift calculation, so it can handle steeper climbs. I also compare the numerical results with simplified equations in cases where both models apply.</p>
+ <h3>Example run for a turbofan transport</h3>
+ <table><caption>Best climb conditions from the AIM demo, using the small-angle equations</caption><thead><tr><th scope="col">Altitude</th><th scope="col">True airspeed</th><th scope="col">Climb rate</th></tr></thead><tbody><tr><th scope="row">Sea level</th><td>122.2 m/s</td><td>25.56 m/s</td></tr><tr><th scope="row">3,000 m</th><td>128.7 m/s</td><td>21.17 m/s</td></tr><tr><th scope="row">6,000 m</th><td>136.6 m/s</td><td>17.02 m/s</td></tr></tbody></table>
+ <p>At 6,000 m the aircraft has to fly about 14 m/s faster than at sea level to get its best climb rate, yet it gains altitude about a third more slowly. These are estimates for the example aircraft, separate from my AE 4311 design.</p>
+ <h3>What the simulator covers</h3>
+ <p>The same aircraft model can use a propeller, turbojet or turbofan. It estimates takeoff distance, turning limits, cruise range, endurance and landing distance.</p>
+ <p>For example, at 6,000 m and 180 m/s, the transport’s estimated cruise range goes from 566 km at maximum payload to 1,925 km when the payload drops enough to fill the tanks. That example holds reserve fuel fixed and leaves out climb and descent fuel.</p>
+ <details><summary>Numerical methods and checks</summary><p>The C++20 library uses Brent’s method to find the best climb speed and the altitude where climb rate falls to 100 ft/min. Time to climb comes from integrating the reciprocal of climb rate between altitude samples. The tests compare the numerical results with closed-form solutions, speed sweeps and independent integration checks.</p></details>
+</article>
+<article id="vortex">
+ <div class="meta">AE 4040 · MATLAB</div>
+ <h2>Numerical diffusion in a vortex merger</h2>
+ <p>I used a pair of merging vortices to see how much the numerical method changed the flow. Starting with a course driver and Poisson solver, I implemented velocity recovery, advection, diffusion, boundary conditions and time stepping.</p>
+ <p>With the same physical conditions on a 256 × 256 grid, the centered scheme retained about 74% of the initial enstrophy, a measure of the strength of rotation in the flow. The upwind scheme retained about 51%.</p>
+ <figure>
+ <a href="images/merger.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Centered solution with thin filaments around the merged vortex"><img loading="lazy" width="3021" height="1578" src="images/merger.png" alt="Centered solution with thin filaments around the merged vortex"></a>
+ <figcaption>Centered advection at simulation time 6.</figcaption>
+</figure>
+ <figure>
+ <a href="images/upwind.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Upwind solution with more diffuse vorticity and dye"><img loading="lazy" width="3021" height="1578" src="images/upwind.png" alt="Upwind solution with more diffuse vorticity and dye"></a>
+ <figcaption>Upwind advection at the same time. The fine features are more diffuse.</figcaption>
+</figure>
+ <p>I checked the implementation against the Taylor–Green vortex. The centered scheme showed second-order convergence. In the merger case, the vorticity field still changed by 1.38% between the two finest grids, above my 1% target.</p>
+</article>
+<article id="cfd">
+ <div class="meta">Aerodynamics · Ansys Fluent</div>
+ <h2>Slats and flaps on a NACA 4412</h2>
+ <p>I ran two high-lift cases at 30 m/s and zero angle of attack. Holding the flap at 13° and changing the slat from 5° to 20° let me isolate the effect of the slat on the main airfoil.</p>
+ <figure>
+ <a href="images/5_13_Mesh.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Structured mesh around the slat, main section and flap"><img loading="lazy" width="2556" height="1028" src="images/5_13_Mesh.png" alt="Structured mesh around the slat, main section and flap"></a>
+ <figcaption>Mesh refinement near the surfaces and gaps for the 5° slat case.</figcaption>
+</figure>
+ <p>The 5° case had the better lift-to-drag ratio. At 20°, the flow through the slat gap reduced the suction peak on the main element. I compared the surface pressure and velocity fields to see how the three elements shared the load.</p>
+ <figure>
+ <a href="images/PressureCoeffGraph.png" target="_blank" rel="noopener" aria-label="Open full size in a new tab. Surface pressure coefficient across the three airfoil elements"><img loading="lazy" width="810" height="438" src="images/PressureCoeffGraph.png" alt="Surface pressure coefficient across the three airfoil elements"></a>
+ <figcaption>Separate suction peaks show how each element contributes to lift.</figcaption>
+</figure>
+ <p class="links"><a href="images/PressureCoeffContour.png">Pressure contours</a> <a href="images/VelocityField.png">Velocity vectors</a></p>
+</article>
+  <a class="back" href="index.html#projects">← All projects</a>
+ </div>
+</div>
 </main>
-<footer>
-  <div class="wrap">
-    <span>Nicholas Guido — Technical Engineering Portfolio</span>
-    <span><a href="mailto:nicholasguido16@gmail.com">nicholasguido16@gmail.com</a> · <a href="https://linkedin.com/in/nicholas-guido/">LinkedIn</a></span>
-  </div>
-</footer>
+<footer><div class="wrap">
+ <a class="email" href="mailto:nicholasguido16@gmail.com">nicholasguido16@gmail.com <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <div><a href="https://www.linkedin.com/in/nicholas-guido/">LinkedIn</a><a href="https://github.com/nguido5">GitHub</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
 </body>
 </html>

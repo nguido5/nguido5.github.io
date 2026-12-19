@@ -1,275 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="icon" type="image/png" sizes="180x180" href="favicon.png" />
-<link rel="apple-touch-icon" href="favicon.png" />
-<title>Nicholas Guido – Engineering Portfolio</title>
-<meta name="description" content="Guidance, navigation &amp; control, autonomy, flight dynamics and hardware validation. Georgia Tech Aerospace Engineering." />
-<meta property="og:title" content="Nicholas Guido – Engineering Portfolio" />
-<meta property="og:description" content="Guidance, navigation &amp; control, autonomy, flight dynamics and hardware validation. Georgia Tech Aerospace Engineering." />
-<meta property="og:type" content="website" />
-<style>
-  :root {
-    --ink:#111827; --muted:#4b5563; --line:#d1d5db; --bg:#f6f8fb; --card:#ffffff;
-    --blue:#1e40af; --blue-dark:#1e3a8a; --blue-soft:#eff6ff; --blue-line:#93c5fd;
-    --green:#15803d; --green-soft:#f0fdf4; --orange:#c2410c; --orange-soft:#fff7ed; --gray-soft:#f8fafc;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:64px}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
-  a{color:var(--blue)}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;background:#f3f4f6;border:1px solid #e5e7eb;padding:0 4px;border-radius:3px}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-
-  /* Nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;white-space:nowrap}
-  nav a{text-decoration:none;font-size:.85rem;font-weight:600;color:var(--blue-dark);padding:5px 11px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line)}
-  nav a:hover{background:#dbeafe}
-
-  /* Hero */
-  header.hero{background:#fff;border-bottom:3px solid var(--ink);padding:44px 0 32px}
-  .hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.5px}
-  .hero .subtitle{color:#1d4ed8;font-weight:600;font-size:1.1rem;margin:6px 0 14px}
-  .hero .meta{color:var(--muted);font-size:.95rem}
-  .hero .links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 16px;border-radius:6px;border:1.5px solid var(--blue);color:var(--blue)}
-  .btn.primary{background:var(--blue);color:#fff}
-
-  /* Sections */
-  section{padding:36px 0 8px}
-  .banner{background:var(--blue-soft);border:1.5px solid var(--blue);border-left:6px solid var(--blue);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
-  .banner h2{font-size:1.2rem;color:var(--blue-dark);font-weight:800}
-  .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;font-weight:600;color:var(--blue);background:#dbeafe;padding:3px 8px;border-radius:4px;border:1px solid var(--blue-line)}
-
-  /* KPIs */
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
-  .kpi{background:var(--gray-soft);border:1px solid #94a3b8;border-radius:6px;padding:10px 6px;text-align:center}
-  .kpi .val{font-family:ui-monospace,Menlo,monospace;font-size:1.15rem;font-weight:800;color:var(--blue-dark)}
-  .kpi .lbl{font-size:.7rem;font-weight:600;color:#374151;text-transform:uppercase;letter-spacing:.03em}
-
-  /* Flow diagrams */
-  .flow{display:flex;align-items:stretch;gap:0;margin-bottom:16px}
-  .node{flex:1;border:1.5px solid #374151;border-radius:6px;padding:10px 12px;background:var(--gray-soft);font-size:.82rem;min-width:0}
-  .node h4{font-size:.88rem;margin-bottom:6px;text-align:center}
-  .node ul{padding-left:16px}
-  .node li{margin-bottom:2px}
-  .node.blue{background:var(--blue-soft);border-color:#1d4ed8}.node.blue h4{color:var(--blue-dark)}
-  .node.green{background:var(--green-soft);border-color:var(--green)}.node.green h4{color:#14532d}
-  .node.orange{background:var(--orange-soft);border-color:var(--orange)}.node.orange h4{color:#7c2d12}
-  .arrow{align-self:center;flex:0 0 26px;text-align:center;font-weight:800;color:var(--ink)}
-  .arrow::before{content:"\2192"}
-  .flow.wide .node:nth-child(7){flex:1.4}
-  @media (max-width:860px){
-    .flow{flex-direction:column}
-    .arrow{flex:0 0 auto;padding:4px 0}
-    .arrow::before{content:"\2193"}
-  }
-
-  /* Cards */
-  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-  @media (max-width:860px){.grid-2{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid #9ca3af;border-radius:8px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-  .card h3{font-size:1rem;color:var(--blue-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .card ul{padding-left:18px}
-  .card li{margin-bottom:9px;font-size:.93rem}
-  .card li ul{margin-top:6px}
-  .card p{font-size:.93rem;margin-bottom:10px}
-  .math{display:block;margin-top:6px;overflow-x:auto}
-
-  /* Tables */
-  .table-scroll{overflow-x:auto;margin:8px 0 4px}
-  table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:640px}
-  th,td{border:1px solid #9ca3af;padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#e5e7eb}
-
-  /* Images */
-  .img-grid{display:grid;gap:14px;margin:8px 0 16px}
-  .img-grid.four{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-  .img-grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  figure{background:#fff;border:1px solid #9ca3af;border-radius:8px;padding:8px;text-align:center}
-  figure img{width:100%;height:auto;max-height:340px;object-fit:contain;background:#f3f4f6;border-radius:4px;display:block}
-  figure.dark img{background:#0f172a}
-  figcaption{font-size:.8rem;color:var(--ink);margin-top:6px;line-height:1.35}
-  .project-row{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start;margin-bottom:16px}
-  @media (max-width:860px){.project-row{grid-template-columns:1fr}}
-  .project-row figure img{max-height:520px;object-fit:cover}
-
-  footer{margin-top:40px;border-top:2px solid var(--ink);background:#fff;padding:20px 0;color:var(--muted);font-size:.9rem}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-
-  nav a.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-  header.hero.small{padding:26px 0 20px}
-  header.hero.small h1{font-size:clamp(1.5rem,4vw,2rem)}
-  header.hero.small .subtitle{margin:2px 0 0;font-size:1rem}
-  .page-intro{color:var(--muted);margin:28px 0 0;font-size:1rem}
-  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:28px 0 8px}
-  .cat{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #9ca3af;border-left:6px solid var(--blue);border-radius:8px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .12s, box-shadow .12s}
-  .cat:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,64,175,.15)}
-  .cat h3{font-size:1.2rem;color:var(--blue-dark);margin-bottom:4px}
-  .cat .kicker{font-size:.8rem;font-weight:600;color:#1d4ed8;margin-bottom:10px}
-  .cat ul{padding-left:18px;margin-bottom:12px;font-size:.93rem}
-  .cat li{margin-bottom:4px}
-  .cat .go{font-weight:700;color:var(--blue)}
-  .page-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0}
-  figure.wide img{max-height:none}
-  .project-row figure .crop{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:4px;background:#f3f4f6}
-  .project-row figure .crop img{position:absolute;width:136.5%;max-width:none;height:auto;max-height:none;left:-7.4%;top:-31.5%;object-fit:fill}
-  .section-title{font-size:1.15rem;color:var(--blue-dark);margin:30px 0 0;font-weight:800}
-  .gnc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0 8px}
-  .gnc{display:block;text-decoration:none;color:var(--ink);background:var(--blue-soft);border:1.5px solid var(--blue);border-radius:8px;padding:14px 16px;transition:transform .12s, box-shadow .12s}
-  .gnc:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,64,175,.15)}
-  .gnc .k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1d4ed8;margin-bottom:4px}
-  .gnc strong{display:block;color:var(--blue-dark);font-size:1rem;margin-bottom:4px}
-  .gnc p{font-size:.85rem;color:var(--muted);line-height:1.45;margin:0}
-  .code-link{margin:0 0 14px}
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:14px 0 8px}
-  .skills-grid .card li{margin-bottom:6px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;font-weight:600;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);padding:2px 8px;border-radius:999px}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nicholas Guido — Aerospace Engineering & Robotics</title>
+<meta name="description" content="Georgia Tech aerospace engineering student interested in GNC, robotics and drones. Aircraft design, CFD, flight simulation and hardware testing.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
 </head>
-<body>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>Nicholas Guido</h1>
-    <div class="subtitle">Aerospace &amp; Robotics Portfolio — Guidance, Navigation &amp; Control, Autonomy, Flight Dynamics &amp; Hardware Validation</div>
-    <p class="meta">Georgia Institute of Technology · B.S. Aerospace Engineering, Minor in Computing &amp; Intelligence · GPA 4.0 · US Citizen</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:nicholasguido16@gmail.com">Email</a>
-      <a class="btn" href="https://linkedin.com/in/nicholas-guido/">LinkedIn</a>
-      <a class="btn" href="https://github.com/nguido5">GitHub</a>
-    </div>
-  </div>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top"><img src="favicon.svg" width="40" height="34" alt="">Nicholas Guido</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+  <a class="contact" href="mailto:nicholasguido16@gmail.com">Get in touch <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
 </header>
-<nav><div class="wrap"><a href="index.html" class="active">Home</a><a href="software.html">Software &amp; Autonomy</a><a href="aerospace.html">Aerospace Analysis</a><a href="hardware.html">Hardware &amp; Design</a><a href="validation.html">Test &amp; Validation</a></div></nav>
-<main class="wrap">
-  <h2 class="section-title">GNC highlights</h2>
-  <div class="gnc-grid">
-    <a class="gnc" href="software.html#pomdp">
-      <span class="k">Estimation &amp; guidance</span>
-      <strong>POMDP belief-space planning agent</strong>
-      <p>64-state Bayesian belief tracker fusing noisy sensors, with a real-time alpha-beta planner under a hard compute clock.</p>
-    </a>
-    <a class="gnc" href="aerospace.html#flightsim">
-      <span class="k">Flight dynamics &amp; simulation</span>
-      <strong>C++ aircraft performance simulator</strong>
-      <p>ISA atmosphere, drag polar and three propulsion models, with optimal-climb, ceiling and turn solvers.</p>
-    </a>
-    <a class="gnc" href="hardware.html#quadcopter">
-      <span class="k">Control</span>
-      <strong>PID tuning on a Betaflight FPV quadcopter</strong>
-      <p>Single-parameter flight-test sweeps with Blackbox logging, plus a 15% thrust-to-power improvement.</p>
-    </a>
-    <a class="gnc" href="validation.html#motor-rig">
-      <span class="k">Control &amp; validation</span>
-      <strong>Hardware-in-the-loop motor control rig</strong>
-      <p>Watchdog-protected closed-loop RPM acceptance tests with automated Hall-angle calibration.</p>
-    </a>
+<main id="main">
+<section class="hero">
+ <div class="wrap intro">
+  <div class="intro-text">
+   <p class="eyebrow">Aerospace engineering <span>·</span> Georgia Tech</p>
+   <h1>Nicholas Guido<span>.</span></h1>
+   <p class="lead">I’m an undergrad interested in flight controls and robotics. I built an FPV drone, tested robots at Slip Robotics and now work on aircraft performance simulation at Georgia Tech.</p>
+   <div class="actions"><a class="button" href="#projects">View projects <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><div class="social">
+<a href="https://www.linkedin.com/in/nicholas-guido/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5v-9.6h3ZM6.5 8.1a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.7c0-1.2-.02-2.65-1.62-2.65-1.63 0-1.88 1.27-1.88 2.56V19h-3V9.4h2.88v1.31h.04a3.15 3.15 0 0 1 2.84-1.55c3.04 0 3.74 2 3.74 4.6Z"/></svg></a>
+<a href="https://github.com/nguido5" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.04c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.23-1.61-1.23-1.61-1-.68.08-.67.08-.67 1.11.08 1.69 1.14 1.69 1.14.98 1.69 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.29 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91a4.3 4.3 0 0 1 1.13 2.95c0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.01.75 2.04v3c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a>
+<a href="mailto:nicholasguido16@gmail.com" aria-label="Email Nicholas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+</div></div>
   </div>
-
-  <h2 class="section-title" id="skills">Skills by discipline</h2>
-  <div class="skills-grid">
-    <div class="card">
-      <h3>Guidance, Navigation &amp; Control</h3>
-      <ul>
-        <li><strong>State estimation:</strong> Bayesian / HMM belief tracking, multi-sensor likelihood fusion, noise and fault handling</li>
-        <li><strong>Guidance &amp; planning:</strong> POMDP belief-space planning, iterative-deepening alpha-beta search, real-time compute budgeting</li>
-        <li><strong>Feedback control:</strong> PID tuning (P/I/D sweeps) from Blackbox logs, closed-loop RPM control, watchdog and cutoff design</li>
-        <li><strong>Flight dynamics:</strong> ISA atmosphere, drag polar, specific excess power, climb, ceiling and sustained-turn performance; 6-DOF and quaternion kinematics</li>
-      </ul>
-      <div class="chips"><span class="chip">POMDP</span><span class="chip">Bayes filter</span><span class="chip">PID</span><span class="chip">Betaflight</span><span class="chip">Blackbox</span><span class="chip">JAX</span></div>
-    </div>
-    <div class="card">
-      <h3>Test &amp; Validation</h3>
-      <ul>
-        <li><strong>Hardware-in-the-loop rigs:</strong> gated test sequences, interlocks, sensor commissioning (Hall, encoder, thermistor)</li>
-        <li><strong>Telemetry validation:</strong> ROS1 bag / MCAP processing, state-machine and anomaly detection, pass/fail verdicts</li>
-        <li><strong>Destructive and durability DVT:</strong> hydraulic press load testing, battery cycling, delamination thresholds</li>
-        <li><strong>Data acquisition:</strong> LabJack DAQ, load cells, RS-485 and serial protocols, linear load-scaling fits</li>
-        <li><strong>Test software:</strong> async orchestration, protocol-based hardware abstraction so tests run without hardware</li>
-      </ul>
-      <div class="chips"><span class="chip">DVT</span><span class="chip">HIL</span><span class="chip">ROS1</span><span class="chip">MCAP</span><span class="chip">LabJack</span><span class="chip">RS-485</span><span class="chip">FastAPI</span></div>
-    </div>
-    <div class="card">
-      <h3>Aerodynamics &amp; Performance Analysis</h3>
-      <ul>
-        <li><strong>CFD:</strong> 2D steady RANS, k-ω SST, structured C-mesh generation, multi-element high-lift trade study</li>
-        <li><strong>Post-processing:</strong> Cp distributions, suction peaks, boundary-layer separation, velocity-field interpretation</li>
-        <li><strong>Performance modeling:</strong> propulsion models (propeller, turbojet, turbofan), V<sub>climb</sub> optimization, service ceiling, time-to-climb</li>
-        <li><strong>Numerical methods:</strong> golden-section search, bisection, composite Simpson integration</li>
-      </ul>
-      <div class="chips"><span class="chip">ANSYS Fluent</span><span class="chip">RANS</span><span class="chip">k-ω SST</span><span class="chip">C++</span><span class="chip">CMake</span></div>
-    </div>
-    <div class="card">
-      <h3>Hardware, Systems &amp; Design</h3>
-      <ul>
-        <li><strong>Build and integration:</strong> airframe and avionics selection, soldering, flight-controller / ESC / motor stack assembly</li>
-        <li><strong>Trade studies:</strong> cost-performance selection, thrust-to-power efficiency testing (+15%)</li>
-        <li><strong>Sensor system design:</strong> multi-modality sensor fusion architecture, power and data budgeting (1st place, GT AIAA Hackathon)</li>
-        <li><strong>Experiment design:</strong> single-variable test sweeps, repeatability checks, decoupled propulsion vs. control testing</li>
-      </ul>
-      <div class="chips"><span class="chip">STM32F405</span><span class="chip">BMI270</span><span class="chip">UWB GPR</span><span class="chip">FT-NIR</span><span class="chip">Power budgeting</span></div>
-    </div>
-    <div class="card">
-      <h3>Software, Data &amp; Autonomy</h3>
-      <ul>
-        <li><strong>Languages:</strong> Python, C++, TypeScript</li>
-        <li><strong>Scientific computing:</strong> NumPy, pandas, JAX (<code>@jax.jit</code>), SQLite</li>
-        <li><strong>Backend and UI:</strong> FastAPI, asyncio, WebSockets, React, Streamlit</li>
-        <li><strong>Infrastructure:</strong> Docker, WSL2 with GPU passthrough, Gazebo simulation, SSH and ROS tooling, Linux</li>
-        <li><strong>Evaluation tooling:</strong> sandboxed multiprocessing runners, automated benchmark and regression harnesses</li>
-      </ul>
-      <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">TypeScript</span><span class="chip">Docker</span><span class="chip">Gazebo</span></div>
-    </div>
-    <div class="card">
-      <h3>Prognostics &amp; Analytics</h3>
-      <ul>
-        <li><strong>Remaining useful life:</strong> worst-case degradation metrics, threshold-crossing detection, rate-of-change risk scaling</li>
-        <li><strong>Maintenance scheduling:</strong> priority tiers and conflict-free scheduling across route maps</li>
-        <li><strong>Dashboards:</strong> interactive Streamlit visualization of gas-path health across 5 turbofan subsystems</li>
-      </ul>
-      <div class="chips"><span class="chip">RUL</span><span class="chip">Streamlit</span><span class="chip">Turbofan health</span></div>
-    </div>
-  </div>
-
-  <h2 class="section-title">All projects by area</h2>
-  <div class="cat-grid">
-    <a class="cat" href="software.html">
-      <h3>Software &amp; Autonomy</h3>
-      <div class="kicker">Python · JAX · Bayesian estimation · Streamlit</div>
-      <ul><li>POMDP belief-space planning agent</li><li>Sandboxed tournament &amp; benchmark harness</li><li>Engine degradation RUL scheduler</li></ul>
-      <span class="go">View projects →</span>
-    </a>
-    <a class="cat" href="aerospace.html">
-      <h3>Aerospace Analysis</h3>
-      <div class="kicker">C++ · ANSYS Fluent · Numerical methods</div>
-      <ul><li>C++ flight dynamics &amp; performance simulator</li><li>NACA 4412 multi-element RANS CFD study</li></ul>
-      <span class="go">View projects →</span>
-    </a>
-    <a class="cat" href="hardware.html">
-      <h3>Hardware &amp; Design</h3>
-      <div class="kicker">Betaflight · Sensors · System design</div>
-      <ul><li>Custom FPV quadcopter build &amp; PID tuning</li><li>Lunar EVA boot sensor platform — 1st place, GT AIAA Hackathon</li></ul>
-      <span class="go">View projects →</span>
-    </a>
-    <a class="cat" href="validation.html">
-      <h3>Test &amp; Validation</h3>
-      <div class="kicker">Slip Robotics · Python · FastAPI · ROS · DAQ</div>
-      <ul><li>Hardware-in-the-loop motor DVT rig</li><li>ROS1/MCAP autonomy telemetry validator</li><li>Destructive mechanical &amp; battery DVT</li></ul>
-      <span class="go">View projects →</span>
-    </a>
-  </div>
+  <img class="portrait" src="images/nicholas.webp" alt="Nicholas Guido" width="740" height="950" fetchpriority="high">
+ </div>
+</section>
+<section class="wrap work" id="projects">
+ <div class="work-head">
+  <h2>Projects</h2>
+  <div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Aerospace</button><button type="button" aria-pressed="false">Robotics</button><button type="button" aria-pressed="false">Software</button></div>
+ </div>
+ <div class="cards">
+ <a class="card" data-area="Robotics" href="hardware.html#quadcopter">
+   <div class="cover fpv"><img src="images/quadcopter.webp" alt="" loading="lazy"></div>
+   <p class="meta">Personal project · Flight control</p><h3>FPV quadcopter <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>I assembled a five-inch quad, tuned its PID gains using flight logs and measured thrust per watt during climbs.</p>
+  </a>
+ <a class="card" data-area="Aerospace" href="aerospace.html#aircraft">
+   <div class="cover plane"><img src="images/aircraft.png" alt="" loading="lazy"></div>
+   <p class="meta">AE 4311 · Aircraft Design I</p><h3>Strategic cargo aircraft <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>I designed a transport for a 200,000 lb payload and checked why my first weight estimate came out so high.</p>
+  </a>
+ <a class="card" data-area="Aerospace" href="aerospace.html#jets">
+   <div class="cover jet"><img src="images/jet.png" alt="" loading="lazy"></div>
+   <p class="meta">AE 4040 · CFD</p><h3>Supersonic nozzle flow <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>I modeled an aerospike for a team study of how nozzle shape changes thrust and jet spreading.</p>
+  </a>
+ </div>
+ <div class="more">
+ <a data-area="Aerospace Software" href="aerospace.html#flightsim"><strong>Aircraft performance simulator in C++</strong><span>Georgia Tech research</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-area="Robotics Software" href="validation.html#motor-rig"><strong>Automated motor test rig</strong><span>Slip Robotics</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-area="Software" href="software.html#pomdp"><strong>Planning with noisy sensors</strong><span>Python and JAX</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-area="Aerospace Software" href="software.html#asdl"><strong>Engine health and maintenance scheduling</strong><span>ASDL research</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-area="Robotics Aerospace" href="hardware.html#lunar"><strong>First Step lunar sensing boot</strong><span>1st place · GT AIAA Hackathon</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-area="Robotics Software" href="validation.html#telemetry"><strong>Robot telemetry and load testing</strong><span>Slip Robotics</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-area="Aerospace Software" href="aerospace.html#vortex"><strong>Numerical diffusion in a vortex merger</strong><span>AE 4040</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-area="Aerospace" href="aerospace.html#cfd"><strong>Slat and flap study on a NACA 4412</strong><span>Aerodynamics</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-area="Software" href="software.html#benchmark"><strong>Tournament and benchmark harness</strong><span>Python</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
+</section>
+<section class="tint" id="experience"><div class="wrap split">
+ <h2>Experience</h2>
+ <div><article class="job">
+  <div class="meta">Aug 2026 – Present</div>
+  <h3><a href="aerospace.html#flightsim">Georgia Tech <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+  <strong>Undergraduate researcher · Dr. John Dec</strong><p>I develop aircraft performance models for the Aircraft Interactive Modeling project, from propulsion and climb through cruise and landing.</p>
+ </article>
+<article class="job">
+  <div class="meta">May – Aug 2026</div>
+  <h3><a href="validation.html">Slip Robotics <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+  <strong>Robotics engineering intern</strong><p>I built motor test software and analyzed robot telemetry from 20,000 lb test runs. I also tested roller assemblies under load to study where the material separated.</p>
+ </article>
+<article class="job">
+  <div class="meta">Jan – May 2026</div>
+  <h3><a href="software.html#asdl">Aerospace Systems Design Laboratory <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+  <strong>Undergraduate researcher · Georgia Tech</strong><p>I used engine degradation trends to estimate remaining useful life and schedule maintenance around flight routes.</p>
+ </article>
+<article class="job">
+  <div class="meta">Jun – Jul 2024</div>
+  <h3>Georgia State University</h3>
+  <strong>Research intern · Nuclear Physics Group</strong><p>I assembled five muon detectors and a cosmic soil moisture monitor, then used Raspberry Pi and Python to collect and analyze detector data.</p>
+ </article></div>
+</div></section>
+<section class="wrap split" id="about">
+ <h2>About me</h2>
+ <div>
+ <p>I’m studying aerospace engineering at Georgia Tech with a minor in Computing &amp; Intelligence. I’m interested in guidance, navigation and control (GNC) and robotics, especially drones.</p>
+ <p>When I was tuning my quadcopter, I’d change one gain, fly again and check the flight logs. What interests me most is connecting what I feel at the controls with what the sensors actually measure.</p>
+ <p>I expect to graduate in May 2028. I’m an AE Ambassador and a member of Design/Build/Fly and Sigma Gamma Tau.</p>
+ <dl id="skills">
+  <dt>Education</dt><dd>B.S. Aerospace Engineering · 4.0 GPA</dd>
+  <dt>Flight &amp; controls</dt><dd>PID tuning, Bayesian estimation, MATLAB/Simulink, Betaflight</dd>
+  <dt>Design &amp; analysis</dt><dd>OpenVSP, AVL, SolidWorks, Ansys Fluent, ParaView</dd>
+  <dt>Software &amp; test</dt><dd>C++, Python, JAX, ROS, MCAP, TypeScript, SQL, LabJack</dd>
+ </dl>
+ </div>
+</section>
 </main>
-<footer>
-  <div class="wrap">
-    <span>Nicholas Guido — Technical Engineering Portfolio</span>
-    <span><a href="mailto:nicholasguido16@gmail.com">nicholasguido16@gmail.com</a> · <a href="https://linkedin.com/in/nicholas-guido/">LinkedIn</a></span>
-  </div>
-</footer>
+<footer><div class="wrap">
+ <a class="email" href="mailto:nicholasguido16@gmail.com">nicholasguido16@gmail.com <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <div><a href="https://www.linkedin.com/in/nicholas-guido/">LinkedIn</a><a href="https://github.com/nguido5">GitHub</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
 </body>
 </html>
